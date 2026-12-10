@@ -28,7 +28,7 @@
 :root{
   color-scheme: light;
   --board:#F4F1EA; --col:#E8E2D2; --line:#D6CEBA; --y:#FFE066; --p:#FF8FAB; --b:#9BD0F5; --paper:#FFFDF6;
-  --ink:#2B2A27; --ink-2:#3D3B36; --mute:#6B675E; --tape:rgba(255,255,255,.62);
+  --ink:#1C1B19; --ink-2:#23211E; --mute:#3A3833; --tape:rgba(255,255,255,.62);
   --violet:#2B2A27; --pink:#FF8FAB; --sun:#FFE066; --gold:#9BD0F5; --noon:#F4F1EA; --deep:#45423B; --glass:#FFF3B0; --lime:#FFE066; --burst:#FF8FAB;
   --f-hand:"Caveat","Comic Sans MS",cursive;
   --f-body:"Golos Text","Helvetica Neue",Arial,system-ui,sans-serif;
@@ -37,7 +37,7 @@
 }
 @media (min-width:760px){:root{--gut:32px}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--board);color:var(--ink);font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;hyphens:auto;-webkit-hyphens:auto}
 main{overflow-x:clip;position:relative}
 img,video{max-width:100%;display:block}
@@ -46,13 +46,13 @@ a{color:inherit;text-decoration:none}
 a:hover{text-decoration:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.14em}
-.wrap{position:relative;z-index:1;max-width:1180px;margin-inline:auto;padding-inline:var(--gut)}
+.wrap{position:relative;z-index:1;max-width:1260px;margin-inline:auto;padding-inline:var(--gut)}
 section{position:relative;z-index:1;padding-block:44px;scroll-margin-top:64px}
 @media (min-width:760px){section{padding-block:72px}}
 
 /* type */
 .mega{font:800 clamp(30px,7.6vw,62px)/1.06 var(--f-body);letter-spacing:-.02em;margin:0;text-wrap:balance}
-.mega.s{font-size:clamp(28px,6.8vw,48px)}
+.mega.s{}
 .mega.xs{font-size:clamp(24px,5.8vw,36px);margin-top:48px}
 .mega .wd{display:inline-block}
 .hl{background:var(--y);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -61,7 +61,7 @@ section{position:relative;z-index:1;padding-block:44px;scroll-margin-top:64px}
 .lede{font:400 clamp(18px,4.6vw,22px)/1.45 var(--f-body);color:var(--ink-2);max-width:54ch;margin:16px 0 0}
 .de{font-weight:600}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--paper);border:1.5px solid var(--ink);font:600 13px/1.2 var(--f-body);white-space:nowrap;transition:background .15s,translate .15s}
+.pill{display:inline-flex;min-height:44px;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--paper);border:1.5px solid var(--ink);font:600 13px/1.2 var(--f-body);white-space:nowrap;transition:background .15s,translate .15s}
 a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 .pill.solid{background:var(--ink);color:#fff}
 .pill.lime{background:var(--y)}
@@ -69,17 +69,17 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 .btn:hover{background:var(--y);translate:0 -2px;box-shadow:0 4px 0 var(--ink)}
 .btn.pri,.btn.lime{background:var(--ink);color:#fff}
 .btn.pri:hover,.btn.lime:hover{background:#000;box-shadow:0 4px 0 var(--p)}
-.btn.big{min-height:56px;padding:14px 26px;font-size:17px}
-.btn.sm{min-height:40px;padding:8px 14px;font-size:14px;border-radius:10px}
-.say{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);flex:none;vertical-align:middle;transition:background .15s,translate .15s}
+.btn.big{min-height:48px;padding:10px 26px;font-size:17px}
+.btn.sm{min-height:48px;padding:8px 16px;font-size:15px}
+.say{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);flex:none;vertical-align:middle;transition:background .15s,translate .15s}
 .say:hover{background:var(--y);translate:0 -2px}
 .say svg{width:15px;height:15px}
 .say.on{background:var(--ink);color:#fff}
 .no-tts .say{display:none}
 .rv.in{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}}
-.stg.in>*{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i,0)*70ms)}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}}
+@keyframes rise{from{transform:translateY(30px)}}
+.stg.in>*{animation:pop .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes pop{from{transform:translateY(18px) scale(.94)}}
 
 /* sticky note */
 .note{position:relative;background:var(--y);padding:20px 16px 18px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 18px -14px rgba(0,0,0,.55);transition:translate .2s,rotate .2s}
@@ -93,7 +93,7 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 /* topbar */
 .topbar{position:sticky;top:0;z-index:30;background:rgba(244,241,234,.97);border-bottom:2px solid var(--ink)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:10px}
-.brand{display:inline-flex;align-items:center;gap:8px;font:800 17px/1 var(--f-body);padding:6px 10px;border-radius:10px;transition:background .15s}
+.brand{display:inline-flex;min-height:44px;align-items:center;gap:8px;font:800 17px/1 var(--f-body);padding:6px 10px;border-radius:10px;transition:background .15s}
 .brand:hover{background:var(--y)}
 .brand img{width:26px;height:26px}
 .prog{position:absolute;left:0;bottom:-2px;height:4px;width:100%;background:var(--p);transform-origin:left;transform:scaleX(0)}
@@ -104,13 +104,13 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 @media (min-width:980px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
 .boardtitle{display:inline-flex;align-items:center;gap:8px;font:700 clamp(22px,6vw,30px)/1.1 var(--f-hand);background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 14px}
 .word{font:700 clamp(68px,22vw,150px)/.9 var(--f-hand);margin:18px 0 0;letter-spacing:-.01em;display:flex;flex-wrap:wrap}
-.word span{display:inline-block;animation:drop .8s cubic-bezier(.3,1.6,.5,1) both}
+.word span{display:inline-block;animation:drop .8s cubic-bezier(.16,1,.3,1) both}
 .word span:nth-child(2){animation-delay:.05s}.word span:nth-child(3){animation-delay:.1s}.word span:nth-child(4){animation-delay:.15s}.word span:nth-child(5){animation-delay:.2s}.word span:nth-child(6){animation-delay:.25s}.word span:nth-child(7){animation-delay:.3s}.word span:nth-child(8){animation-delay:.35s}
-@keyframes drop{from{transform:translateY(-.5em) rotate(-8deg);opacity:0}}
+@keyframes drop{from{transform:translateY(-.5em) rotate(-8deg);}}
 .sub{font:600 clamp(18px,4.8vw,24px)/1.3 var(--f-body);margin:6px 0 0}
 .minib{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--col);border-radius:16px;padding:12px}
-.minib h6{margin:0 0 10px;font:700 22px/1 var(--f-hand);display:flex;justify-content:space-between;align-items:center}
-.minib h6 b{font:700 12px/1 var(--f-body);background:var(--paper);border-radius:999px;padding:4px 8px}
+.minib .mh{margin:0 0 10px;font:700 22px/1 var(--f-hand);display:flex;justify-content:space-between;align-items:center}
+.minib .mh b{font:700 12px/1 var(--f-body);background:var(--paper);border-radius:999px;padding:4px 8px}
 .minib .note{padding:14px 10px 12px;font:600 clamp(13px,3.4vw,16px)/1.3 var(--f-body);min-height:110px}
 .minib .note .de{display:block;font:700 clamp(19px,5vw,26px)/1.05 var(--f-hand);margin-bottom:6px}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
@@ -125,9 +125,9 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 @media (min-width:900px){.feed{grid-template-columns:repeat(3,1fr);gap:22px}}
 .ig{display:flex;flex-direction:column;gap:12px;padding:26px 18px 20px}
 .ig .tagc{display:inline-flex;align-items:center;gap:6px;font:700 22px/1 var(--f-hand)}
-.ig h3{margin:0;font:800 clamp(22px,6vw,27px)/1.15 var(--f-body)}
+.ig h2{margin:0;font:800 clamp(22px,6vw,27px)/1.15 var(--f-body)}
 .ig p{margin:0;font:400 16px/1.5 var(--f-body)}
-.ig .dez{background:var(--paper);padding:10px 12px;font:700 clamp(21px,5.6vw,25px)/1.15 var(--f-hand);rotate:-1deg}
+.ig .dez{background:var(--paper);padding:10px 12px;font:700 clamp(21px,5.6vw,25px)/1.35 var(--f-hand);rotate:-1deg}
 .ig .btn{align-self:flex-start;margin-top:4px}
 
 /* marquee */
@@ -164,6 +164,7 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 .card{min-height:120px}
 .card .zl{margin:0;font:600 clamp(19px,5vw,25px)/1.45 var(--f-body)}
 .zl .k{display:inline-block}
+.zl .k.rel{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .zl .rel{background:rgba(255,255,255,.65);padding:0 4px;border-bottom:3px solid var(--ink)}
 .zl s{text-decoration:line-through;text-decoration-color:#C2185B;text-decoration-thickness:3px;color:var(--mute)}
 .zl .mv{background:var(--paper);padding:0 4px;border:2px dashed var(--ink)}
@@ -194,14 +195,14 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 .persona{display:grid;gap:18px;margin-top:34px;align-items:center}
 @media (min-width:900px){.persona{grid-template-columns:auto 1fr}}
 .persona .note{max-width:420px}
-.persona .note p{margin:0;font:700 clamp(24px,6.4vw,32px)/1.15 var(--f-hand)}
+.persona .note p{margin:0;font:700 clamp(24px,6.4vw,32px)/1.3 var(--f-hand)}
 .persona .note small{display:block;margin-top:8px;font:400 15px/1.45 var(--f-body)}
 
 /* builder */
 .bld{display:grid;gap:22px;margin-top:28px}
 @media (min-width:900px){.bld{grid-template-columns:1fr 1fr;align-items:start}}
 .verbs{display:flex;flex-wrap:wrap;gap:8px}
-.verbs button{border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:8px 14px;font:600 15px/1.2 var(--f-body);transition:background .15s,translate .15s}
+.verbs button{min-height:44px;border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:8px 14px;font:600 15px/1.2 var(--f-body);transition:background .15s,translate .15s}
 .verbs button:hover{background:var(--y);translate:0 -2px}
 .verbs button.on{background:var(--ink);color:#fff}
 .verbs button small{font-weight:400;opacity:.7}
@@ -213,7 +214,7 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 .wres{margin-top:14px;font:700 clamp(28px,8vw,44px)/1.1 var(--f-hand);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .wnote{margin:8px 0 0;font-size:15px;color:var(--ink-2)}
 .rules{display:grid;gap:22px}
-.rules .note h4{margin:0 0 6px;font:700 26px/1 var(--f-hand)}
+.rules .note h3{margin:0 0 6px;font:700 26px/1 var(--f-hand)}
 .rules .note p{margin:0;font-size:15.5px}
 .rules .note .eg{margin-top:8px;font:600 16px/1.4 var(--f-body)}
 
@@ -232,12 +233,12 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 .ex .g mark{background:rgba(255,255,255,.7);color:inherit;padding:0 3px;border-bottom:3px solid var(--ink)}
 .ex .ps{font:500 15px/1.4 var(--f-body);color:var(--ink-2);display:flex;gap:8px}
 .ex .ps .ic{font-size:16px;margin-top:3px}
-.ex .ru{font:700 22px/1.15 var(--f-hand)}
+.ex .ru{font:700 22px/1.3 var(--f-hand)}
 
 /* pack / unpack */
 .types{display:grid;gap:26px 16px;margin-top:30px}
 @media (min-width:760px){.types{grid-template-columns:1fr 1fr}}
-.tcard h4{margin:0;font:700 24px/1 var(--f-hand);display:flex;gap:8px;align-items:center}
+.tcard h3{margin:0;font:700 24px/1 var(--f-hand);display:flex;gap:8px;align-items:center}
 .tstage{position:relative;margin-top:12px;min-height:5.2em}
 .tl{font:600 clamp(17px,4.6vw,20px)/1.45 var(--f-body);transition:opacity .35s,translate .35s}
 .tl.now{position:absolute;inset:0;opacity:0;translate:0 10px}
@@ -254,35 +255,35 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 @media (min-width:1080px){.cmp{grid-template-columns:repeat(4,1fr)}}
 .cm{display:flex;flex-direction:column;gap:8px;min-height:200px}
 .cm .ic{font-size:26px}
-.cm h4{margin:0;font:800 19px/1.2 var(--f-body)}
+.cm h3{margin:0;font:800 19px/1.2 var(--f-body)}
 .cm .eg{font:600 16px/1.4 var(--f-body);background:rgba(255,255,255,.6);padding:8px 10px;border-radius:8px}
 .cm small{font:700 22px/1.1 var(--f-hand);margin-top:auto}
 
 /* flow */
 .flow{margin-top:28px;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:18px 14px;position:relative}
 @media (min-width:760px){.flow{padding:26px}}
-.flow h5{margin:0 0 12px;font:700 22px/1 var(--f-hand);display:flex;gap:8px;align-items:center}
+.flow .fh{margin:0 0 12px;font:700 22px/1 var(--f-hand);display:flex;gap:8px;align-items:center}
 .fchip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .fq{font:600 clamp(16px,4.6vw,20px)/1.3 var(--f-body);background:var(--y);padding:8px 12px;display:inline-block;rotate:-1deg}
-.fa{font:700 clamp(22px,6vw,28px)/1.1 var(--f-hand);opacity:0;transform:translateX(-10px);transition:all .4s}
-.fa.on{opacity:1;transform:none}
+.fa{font:700 clamp(22px,6vw,28px)/1.1 var(--f-hand);visibility:hidden;transform:translateX(-10px);transition:all .4s}
+.fa.on{visibility:visible;transform:none}
 .fn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
-.fqq{background:var(--col);border-radius:12px;padding:10px 12px;font:600 14.5px/1.35 var(--f-body);display:flex;gap:8px;align-items:center;opacity:.5;transition:opacity .3s,background .3s,color .3s}
+.fqq{background:var(--col);border-radius:12px;padding:10px 12px;font:600 14.5px/1.35 var(--f-body);display:flex;gap:8px;align-items:center;transition:opacity .3s,background .3s,color .3s}
 .fqq .ic{font-size:18px}
-.fy{display:flex;align-items:center;gap:6px;opacity:.28;transition:opacity .3s}
+.fy{display:flex;align-items:center;gap:6px;transition:opacity .3s}
 .fy em{font:700 13px/1 var(--f-body);font-style:normal;display:flex;align-items:center;gap:3px}
-.res{font:700 15px/1.2 var(--f-body);padding:8px 10px;background:var(--y);text-align:center;max-width:150px;border-radius:8px;transition:scale .4s cubic-bezier(.3,1.7,.5,1)}
+.res{font:700 15px/1.2 var(--f-body);padding:8px 10px;background:var(--y);text-align:center;max-width:150px;border-radius:8px;transition:scale .4s cubic-bezier(.16,1,.3,1)}
 .res.lime{background:var(--b)}.res.akk{background:var(--p)}.res.gray{background:var(--col)}
-.fno{display:flex;align-items:center;gap:6px;height:26px;padding-left:22px;font:700 12px/1 var(--f-body);opacity:.25;transition:opacity .3s}
+.fno{display:flex;align-items:center;gap:6px;height:26px;padding-left:22px;font:700 12px/1 var(--f-body);transition:opacity .3s}
 .fno::before{content:"";width:2px;height:100%;background:currentColor}
 .fn.chk .fqq{opacity:1}
-.fn.miss .fqq{opacity:.55}
+.fn.miss .fqq{}
 .fn.hit .fqq{opacity:1;background:var(--ink);color:#fff}
 .fn.hit .fy{opacity:1}
 .fn.hit .res{scale:1.08}
 .fno.on{opacity:1}
 .fn.else{grid-template-columns:auto}
-.fn.else .res{max-width:none;opacity:.4}
+.fn.else .res{text-align:left;justify-content:flex-start;max-width:none;}
 .fn.else.hit .res{opacity:1}
 @media (max-width:560px){.fn{grid-template-columns:1fr}.fy{justify-content:flex-end}.res{max-width:none}}
 
@@ -304,7 +305,7 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 .task{display:flex;flex-direction:column;gap:10px}
 .task .no{font:700 22px/1 var(--f-hand)}
 .task .q{margin:0;font:600 clamp(16.5px,4.4vw,18px)/1.45 var(--f-body)}
-.task .q i{font-style:normal;color:var(--mute)}
+.task .q i{font-style:normal;color:var(--ink-2)}
 .task .q u{text-decoration:none;display:inline-block;min-width:3em;border-bottom:2.5px solid var(--ink)}
 .task .ans{display:none;background:var(--paper);padding:10px 12px;border-radius:8px}
 .task.done .ans{display:block}
@@ -328,10 +329,10 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 .qq u{text-decoration:none;display:inline-block;min-width:2.4em;border-bottom:3px solid var(--ink);text-align:center;font-family:var(--f-hand);font-size:1.2em}
 .qo{display:grid;gap:10px}
 @media (min-width:700px){.qo{grid-template-columns:repeat(3,1fr)}}
-.qo button{border:2px solid var(--ink);background:var(--y);border-radius:12px;padding:14px 12px;min-height:56px;font:700 17px/1.25 var(--f-body);transition:translate .15s,box-shadow .15s,background .15s;display:flex;align-items:center;justify-content:center;text-align:center}
+.qo button{border:2px solid var(--ink);background:var(--y);border-radius:12px;padding:12px;min-height:48px;font:700 17px/1.25 var(--f-body);transition:translate .15s,box-shadow .15s,background .15s;display:flex;align-items:center;justify-content:center;text-align:center}
 .qo button:nth-child(2){background:var(--p)}.qo button:nth-child(3){background:var(--b)}
 .qo button:hover:not(:disabled){translate:0 -3px;box-shadow:0 4px 0 var(--ink)}
-.qo button:disabled{opacity:.55}
+.qo button:disabled{cursor:default}
 .qo button.ok{opacity:1;background:var(--ink);color:#fff}
 .qo button.bad{opacity:1;background:var(--paper);text-decoration:line-through;text-decoration-thickness:2px}
 .qx{margin-top:16px;padding:12px 14px;background:var(--col);border-radius:12px;font-size:15.5px;min-height:3.2em;display:flex;gap:10px;align-items:flex-start}
@@ -354,112 +355,7 @@ a.pill:hover,button.pill:hover{background:var(--y);translate:0 -2px}
 /* outro */
 .outro .note{max-width:760px;padding:30px 22px 24px}
 
-/* platform block (template content, kanban skin) */
-.plat{background:var(--ink);color:#fff;padding-block:64px}
-.plat .mega{color:#fff}
-.plat .hl{color:var(--ink)}
-.plat .lede{color:#E8E4DA}
-.pain{display:grid;gap:26px;margin-top:34px}
-@media (min-width:900px){.pain{grid-template-columns:1fr 1fr;gap:22px}}
-.pain>div{background:var(--p);color:var(--ink);padding:24px 18px 14px;position:relative;rotate:-.8deg;box-shadow:0 14px 20px -14px rgba(0,0,0,.6)}
-.pain>div.yes{background:var(--b);rotate:.8deg}
-.pain>div::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:var(--tape);rotate:-3deg}
-.pain h5{margin:0;font:700 22px/1 var(--f-hand)}
-.pain h3{margin:6px 0 8px;font:800 clamp(28px,7.4vw,38px)/1.05 var(--f-body)}
-.pain ul{list-style:none;margin:0;padding:0}
-.pain li{padding:11px 0;border-bottom:1.5px dashed rgba(0,0,0,.25);font:500 16px/1.45 var(--f-body);display:flex;gap:12px;align-items:flex-start}
-.pain li:last-child{border-bottom:0}
-.pain li .ic{font-size:20px;margin-top:2px}
-.story{margin-top:30px;max-width:62ch;font:400 18px/1.55 var(--f-body);color:#E8E4DA}
-.story p{margin:0 0 10px}
-.story b{color:#fff}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
-.num{background:var(--y);color:var(--ink);padding:14px 10px;rotate:-1deg}
-.num:nth-child(2){background:var(--p);rotate:1deg}.num:nth-child(3){background:var(--b)}
-.num b{font:700 clamp(30px,8.6vw,60px)/1 var(--f-hand);display:block}
-.num span{font:600 13px/1.3 var(--f-body)}
-.ladder{margin-top:34px;background:#3A3833;border-radius:18px;padding:18px 14px 12px}
-.ladder h5{margin:0;font:700 22px/1 var(--f-hand);color:#E8E4DA;display:flex;gap:8px;align-items:center}
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:180px;margin-top:18px;position:relative}
-.step{display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font:700 clamp(18px,5vw,26px)/1 var(--f-hand);color:var(--ink);border-radius:8px 8px 0 0;transform-origin:bottom}
-.step[style*="--violet"],.step[style*="--deep"]{color:#fff;outline:1.5px solid #8a857a}
-.me{position:absolute;left:0;top:0;width:30px;height:30px;z-index:3}
-.me .burst{width:100%;height:100%;fill:var(--p);stroke:var(--ink);stroke-width:4}
-.boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
-@media (min-width:900px){.boxes{grid-template-columns:repeat(4,1fr)}}
-.bx{position:relative;min-height:clamp(170px,46vw,230px);padding:16px 12px;overflow:hidden;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:translate .18s,rotate .18s}
-.bx:nth-child(odd){rotate:-1deg}.bx:nth-child(even){rotate:1deg}
-.bx:hover{translate:0 -4px;rotate:0deg}
-.bx[style*="--violet"],.bx[style*="#1d1d1d"],.bx[style*="--deep"]{color:#fff;outline:1.5px solid #6b675e}
-.bx .bxi{font-size:28px}
-.bx h4{margin:0;font:800 clamp(16px,4.4vw,22px)/1.1 var(--f-body);max-width:calc(100% - 24px);hyphens:auto;position:relative;z-index:1}
-.bx p{margin:auto 0 0;font:500 13px/1.35 var(--f-body);max-width:84%;position:relative;z-index:1}
-.bx .vert{position:absolute;right:4px;top:46px;bottom:8px;writing-mode:vertical-rl;font:700 18px/1 var(--f-hand);opacity:.8}
-.bx .bst{position:absolute;right:10px;top:10px;width:16px;height:16px;fill:currentColor}
-.heat{margin-top:34px;display:grid;gap:18px}
-@media (min-width:900px){.heat{grid-template-columns:1fr 1fr;align-items:center}}
-.grid35{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;background:#3A3833;padding:10px;border-radius:14px}
-.grid35 i{aspect-ratio:1;background:#4c4943;border-radius:4px}
-.grid35 i.l1{background:#8a7a3a}.grid35 i.l2{background:#d4b84a}.grid35 i.l3{background:var(--y)}
-.showcase{display:grid;gap:18px;margin-top:36px}
-@media (min-width:900px){.showcase{grid-template-columns:.7fr 1.3fr;align-items:center;gap:32px}}
-.phone{width:min(260px,70vw);margin-inline:auto;aspect-ratio:858/1352;border:10px solid #111;border-radius:34px;overflow:hidden;background:#111;position:relative}
-.phone video{width:100%;height:100%;object-fit:cover}
-.frames{display:grid;gap:16px}
-.browser{overflow:hidden;background:var(--paper);border-radius:14px;border:2px solid #111}
-.browser .bar{height:30px;background:var(--col);display:flex;align-items:center;gap:6px;padding-inline:10px}
-.browser .bar i{width:10px;height:10px;border-radius:50%;background:var(--p)}
-.browser .bar i:nth-child(2){background:var(--y)}.browser .bar i:nth-child(3){background:var(--b)}
-.browser .bar span{margin-left:8px;font:600 12px/1 var(--f-body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.browser video{width:100%;height:auto;background:#f6f6f6}
-.fcap{font:400 14.5px/1.45 var(--f-body);color:#E8E4DA;margin:8px 2px 0}
-.fcap b{color:#fff}
-.gem{margin-top:36px;display:grid;gap:20px}
-@media (min-width:900px){.gem{grid-template-columns:1fr 1fr;gap:36px;align-items:start}}
-.spec{margin:18px 0 0;border-top:1.5px solid rgba(255,255,255,.25)}
-.spec div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-bottom:1.5px solid rgba(255,255,255,.25);align-items:baseline}
-.spec dt{font:700 14px/1.3 var(--f-body);display:flex;gap:8px;align-items:center}
-.spec dd{margin:0;font:400 14.5px/1.45 var(--f-body)}
-.gem .spec dt .ic{color:var(--y)}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
-@media (min-width:900px){.shots{grid-template-columns:repeat(4,1fr)}}
-.shot{padding:10px;margin:0;color:var(--ink);rotate:-.8deg}
-.shot:nth-child(even){rotate:.8deg}
-.shot[style*="--violet"],.shot[style*="--deep"]{color:#fff;outline:1.5px solid #6b675e}
-.shot img{width:100%;height:auto}
-.shot figcaption{font:700 20px/1.1 var(--f-hand);margin-top:8px}
-.revs{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px;align-items:start}
-@media (min-width:600px){.revs{grid-template-columns:1fr 1fr}}
-@media (min-width:980px){.revs{grid-template-columns:repeat(3,1fr)}}
-.revs img{width:100%;height:auto;border-radius:12px}
-.prices{display:grid;gap:26px 16px;margin-top:34px}
-@media (min-width:900px){.prices{grid-template-columns:1fr 1fr 1.15fr}}
-.price{padding:26px 18px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
-.price.a{background:var(--b);rotate:-.8deg}
-.price.b{background:var(--y);rotate:.6deg}
-.price.c{background:var(--paper);outline:3px solid var(--p);outline-offset:-3px}
-.price h3{margin:0;font:800 clamp(36px,10vw,54px)/1 var(--f-body)}
-.price .ghost{position:absolute;right:4%;top:0;font:700 120px/1 var(--f-hand);opacity:.15;pointer-events:none}
-.price .amount{display:flex;align-items:baseline;gap:10px;margin-top:14px;font:700 clamp(54px,15vw,80px)/1 var(--f-hand)}
-.price .amount s{font:600 20px/1 var(--f-body);opacity:.6}
-.price .spec{border-color:rgba(0,0,0,.2)}
-.price .spec div{border-color:rgba(0,0,0,.2);grid-template-columns:100px 1fr}
-.price .btn{margin-top:18px;width:100%}
-.price.c .btn{background:var(--ink);color:#fff}
-.flag{position:absolute;top:16px;right:-40px;rotate:35deg;background:var(--p);color:var(--ink);font:700 13px/1 var(--f-body);padding:8px 44px}
-.fine{margin-top:18px;font:400 14.5px/1.55 var(--f-body);color:#E8E4DA;max-width:64ch}
-.fine a{color:#fff;border-bottom:2px solid var(--p);transition:background .15s}
-.fine a:hover{background:#45423B}
-.final .mega{color:#fff}
-.plat .btn.lime{background:var(--y);color:var(--ink);border-color:var(--y)}
-.plat .btn.lime:hover{background:#fff;box-shadow:0 4px 0 var(--p)}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));background:var(--y);border-top:2px solid var(--ink);color:var(--ink);display:flex;align-items:center;gap:12px;justify-content:space-between;transform:translateY(110%);transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
-.dock.show{transform:none}
-.dock p{margin:0;font:500 13px/1.3 var(--f-body)}
-.dock p b{font:700 28px/1 var(--f-hand);display:block}
-.dock .btn{padding:10px 14px;font-size:14px}
-@media (min-width:900px){.dock{left:auto;right:24px;bottom:24px;border:2px solid var(--ink);border-radius:16px;padding:10px 10px 10px 18px}}
-footer{position:relative;z-index:1;border-top:2px solid var(--ink);padding:22px 0 100px;font-size:13px;color:var(--mute)}
+footer{position:relative;z-index:1;border-top:2px solid var(--ink);padding:22px 0 32px;font-size:13px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (prefers-reduced-motion:reduce){
@@ -554,13 +450,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <span class="boardtitle" lang="de"><svg class="ic"><use href="#i-square-kanban"/></svg>Die zu erledigenden Aufgaben</span>
         <h1 class="word" aria-label="Gerundiv"><span>G</span><span>e</span><span>r</span><span>u</span><span>n</span><span>d</span><span>i</span><span>v</span></h1>
         <p class="sub">als Passiversatz. Герундив вместо пассива.</p>
-        <p class="lede">Вместо длинного “то, что должно быть сделано” немцы пишут на доске задач одно слово перед существительным. Zu, причастие, окончание. Пассив в одну строку.</p>
+        <p class="lede">Вместо длинного “то, что должно быть сделано” немцы пишут на доске задач одно слово перед существительным. Zu, причастие, окончание. Пассив в одну строку.</p>
       </div>
       <div>
         <div class="minib" aria-label="Пример доски">
-          <div><h6>To do <b>1</b></h6><div class="note p pin"><svg class="ic pn"><use href="#i-pin"/></svg><span class="de" lang="de">Probleme, die gemeistert werden müssen</span>длинно</div></div>
-          <div><h6>Doing <b>1</b></h6><div class="note pin"><svg class="ic pn"><use href="#i-pin"/></svg><span class="de" lang="de">zu meistern + d</span>упаковка</div></div>
-          <div><h6>Done <b>1</b></h6><div class="note b pin"><svg class="ic pn"><use href="#i-pin"/></svg><span class="de" lang="de">die zu meisternden Probleme</span>готово</div></div>
+          <div><p class="mh">To do <b>1</b></p><div class="note p pin"><svg class="ic pn"><use href="#i-pin"/></svg><span class="de" lang="de">Probleme, die gemeistert werden müssen</span>длинно</div></div>
+          <div><p class="mh">Doing <b>1</b></p><div class="note pin"><svg class="ic pn"><use href="#i-pin"/></svg><span class="de" lang="de">zu meistern + d</span>упаковка</div></div>
+          <div><p class="mh">Done <b>1</b></p><div class="note b pin"><svg class="ic pn"><use href="#i-pin"/></svg><span class="de" lang="de">die zu meisternden Probleme</span>готово</div></div>
         </div>
         <div class="meta">
           <div><small><svg class="ic"><use href="#i-layers"/></svg>Раздел</small><b>Пассив</b></div>
@@ -579,20 +475,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="feed tilt" aria-label="История">
       <article class="note p ig">
         <span class="tagc"><svg class="ic"><use href="#i-warehouse"/></svg>To do</span>
-        <h3>У меня была первая смена на складе в Граце.</h3>
+        <h2>У меня была первая смена на складе в Граце.</h2>
         <p>На складе была доска. На доске висели листочки. На главном листочке было написано:</p>
         <span class="dez" lang="de">Die heute zu erledigenden Aufgaben</span>
       </article>
       <article class="note ig">
         <span class="tagc"><svg class="ic"><use href="#i-hard-hat"/></svg>Doing</span>
-        <h3>Кто такой zu erledigend?</h3>
-        <p>Подхожу к бригадиру. Говорю, что значит zu erledigend? Говорит, это то, что ещё не сделано. Говорю, а кто должен сделать? Говорит, вот ты и должен.</p>
+        <h2>Кто такой zu erledigend?</h2>
+        <p>Подхожу к бригадиру. Говорю, что значит zu erledigend? Говорит, это то, что ещё не сделано. Говорю, а кто должен сделать? Говорит, вот ты и должен.</p>
       </article>
       <article class="note b ig">
         <span class="tagc"><svg class="ic"><use href="#i-list-checks"/></svg>Done</span>
-        <h3>Расшифровал.</h3>
+        <h2>Расшифровал.</h2>
         <span class="dez" lang="de">Die Aufgaben, die heute erledigt werden müssen.</span>
-        <p>Задачи, которые надо сделать сегодня. Я сделал. Утром на доске висел новый листочек. С тем же заголовком.</p>
+        <p>Задачи, которые надо сделать сегодня. Я сделал. Утром на доске висел новый листочек. С тем же заголовком.</p>
         <a class="btn sm" href="#core">Разобрать <svg class="ic"><use href="#i-arrow-down"/></svg></a>
       </article>
     </div>
@@ -629,8 +525,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- CORE -->
 <section id="core">
   <div class="wrap">
-    <h2 class="mega">Пассив с “надо” <span class="hl">упаковывается в одно слово.</span></h2>
-    <p class="lede rv">Пассив нужен, когда важно действие, а кто его делает, неважно. <b lang="de">Die Regeln werden erklärt.</b> Правила объясняются. Но если к пассиву добавить “надо” или “можно”, немцы часто сжимают всё в Gerundiv: <b>zu + Partizip I</b> плюс окончание. Смотри, как листочек едет по доске.</p>
+    <h2 class="mega">Пассив с “надо” <span class="hl">упаковывается в одно слово.</span></h2>
+    <p class="lede rv">Пассив нужен, когда важно действие, а кто его делает, неважно. <b lang="de">Die Regeln werden erklärt.</b> Правила объясняются. Но если к пассиву добавить “надо” или “можно”, немцы часто сжимают всё в Gerundiv: <b>zu + Partizip I</b> плюс окончание. Смотри, как листочек едет по доске.</p>
     <div class="board" id="kb">
       <div class="col todo"><div class="colh"><span><i class="dot"></i>To do</span><b>шаг 1–2</b></div>
         <div class="note p card" id="kcard"><p class="zl" id="zl" lang="de"></p></div>
@@ -653,15 +549,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="meaning">
   <div class="wrap">
     <h2 class="mega">Надо, следует, можно. <span class="hl blue">Всё внутри zu.</span></h2>
-    <p class="lede rv">Gerundiv по смыслу равен пассиву с модальным глаголом. Сам модальный глагол исчезает, его работу делает zu. Какой именно, подскажет контекст.</p>
+    <p class="lede rv">Gerundiv по смыслу равен пассиву с модальным глаголом. Сам модальный глагол исчезает, его работу делает zu. Какой именно, подскажет контекст.</p>
     <div class="mods tilt">
       <div class="note p mod"><svg class="ic"><use href="#i-circle-alert"/></svg><b lang="de">müssen</b><span>надо</span><small lang="de">die zu meisternden Probleme = Probleme, die gemeistert werden müssen</small></div>
       <div class="note mod"><svg class="ic"><use href="#i-gavel"/></svg><b lang="de">sollen</b><span>следует</span><small lang="de">die anzulernenden Mitarbeiter = die angelernt werden sollen</small></div>
       <div class="note b mod"><svg class="ic"><use href="#i-lock-open"/></svg><b lang="de">können</b><span>можно</span><small lang="de">nur im Team zu überwindende Hürden = die man nur im Team überwinden kann</small></div>
-      <div class="note w mod"><svg class="ic"><use href="#i-door-open"/></svg><b lang="de">dürfen</b><span>разрешено</span><small>тоже входит в список модальных, которые заменяет Gerundiv</small></div>
+      <div class="note w mod"><svg class="ic"><use href="#i-door-open"/></svg><b lang="de">dürfen</b><span>разрешено</span><small>тоже входит в список модальных, которые заменяет Gerundiv</small></div>
     </div>
     <div class="persona">
-      <div class="note"><p>Gerundiv это пассив, который пришёл на работу с ежедневником.</p><small>Сам он только напоминает, что сделать надо. (Как бригадир. Только короче.)</small></div>
+      <div class="note"><p>Gerundiv это пассив, который пришёл на работу с ежедневником.</p><small>Сам он только напоминает, что сделать надо. (Как бригадир. Только короче.)</small></div>
       <p class="lede rv" style="margin:0">Ещё одна подсказка. Gerundiv родственник конструкции <b lang="de">sein + zu + Infinitiv</b>. <b lang="de">Die Aufgabe ist zu erledigen</b> = задачу надо сделать. Поставил это перед существительным, получил <b lang="de">die zu erledigende Aufgabe</b>.</p>
     </div>
   </div>
@@ -671,7 +567,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="build">
   <div class="wrap">
     <h2 class="mega">Собираем слово <span class="hl">из трёх деталей.</span></h2>
-    <p class="lede rv">Partizip I, потом zu, потом окончание. Нажми на глагол и посмотри, где встаёт zu.</p>
+    <p class="lede rv">Partizip I, потом zu, потом окончание. Нажми на глагол и посмотри, где встаёт zu.</p>
     <div class="bld">
       <div>
         <div class="verbs" id="verbs">
@@ -689,9 +585,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
       <div class="rules tilt">
-        <div class="note"><h4>1. Partizip I</h4><p>Инфинитив + d.</p><p class="eg" lang="de">machen → machend · erklären → erklärend</p></div>
-        <div class="note p"><h4>2. Добавляем zu</h4><p>Без отделяемой приставки zu стоит перед глаголом, отдельно. У отделяемых zu садится между приставкой и корнем, слитно.</p><p class="eg" lang="de">beachten → zu beachtend · durchführen → durchzuführend</p></div>
-        <div class="note b"><h4>3. Окончание</h4><p>По роду, числу и падежу существительного, как у прилагательного.</p><p class="eg" lang="de">die zu reparierend<span class="end">e</span> Maschine</p></div>
+        <div class="note"><h3>1. Partizip I</h3><p>Инфинитив + d.</p><p class="eg" lang="de">machen → machend · erklären → erklärend</p></div>
+        <div class="note p"><h3>2. Добавляем zu</h3><p>Без отделяемой приставки zu стоит перед глаголом, отдельно. У отделяемых zu садится между приставкой и корнем, слитно.</p><p class="eg" lang="de">beachten → zu beachtend · durchführen → durchzuführend</p></div>
+        <div class="note b"><h3>3. Окончание</h3><p>По роду, числу и падежу существительного, как у прилагательного.</p><p class="eg" lang="de">die zu reparierend<span class="end">e</span> Maschine</p></div>
       </div>
     </div>
   </div>
@@ -700,7 +596,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- ENDINGS -->
 <section id="endings">
   <div class="wrap">
-    <h2 class="mega">Окончания <span class="hl pink">как у прилагательного.</span></h2>
+    <h2 class="mega">Окончания <span class="hl pink">как у прилагательного.</span></h2>
     <p class="lede rv">Gerundiv стоит перед существительным, значит одевается как прилагательное. Голое “zu beachtend” перед существительным не бывает.</p>
     <div class="adj tilt">
       <div class="note"><div class="stg">
@@ -725,12 +621,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- EXAMPLES -->
 <section id="examples">
   <div class="wrap">
-    <h2 class="mega">Четыре листочка <span class="hl">с реальной работы.</span></h2>
-    <p class="lede rv">Слева Gerundiv. Под ним тот же смысл в пассиве. Внизу перевод от руки.</p>
+    <h2 class="mega">Четыре листочка <span class="hl">с реальной работы.</span></h2>
+    <p class="lede rv">Слева Gerundiv. Под ним тот же смысл в пассиве. Внизу перевод от руки.</p>
     <div class="exs tilt">
       <div class="note ex"><div class="g"><button class="say" data-say="die zu reparierende Maschine" aria-label="Послушать"><svg><use href="#spk"/></svg></button><span lang="de">die <mark>zu reparierende</mark> Maschine</span></div><div class="ps"><svg class="ic"><use href="#i-repeat"/></svg><span lang="de">die Maschine, die repariert werden muss</span></div><span class="ru">машина, которую нужно починить</span></div>
       <div class="note p ex"><div class="g"><button class="say" data-say="die anzulernenden Mitarbeiter" aria-label="Послушать"><svg><use href="#spk"/></svg></button><span lang="de">die <mark>anzulernenden</mark> Mitarbeiter</span></div><div class="ps"><svg class="ic"><use href="#i-repeat"/></svg><span lang="de">die Mitarbeiter, die angelernt werden sollen</span></div><span class="ru">сотрудники, которых нужно обучить</span></div>
-      <div class="note b ex"><div class="g"><button class="say" data-say="nur im Team zu überwindende Hürden" aria-label="Послушать"><svg><use href="#spk"/></svg></button><span lang="de">nur im Team <mark>zu überwindende</mark> Hürden</span></div><div class="ps"><svg class="ic"><use href="#i-repeat"/></svg><span lang="de">Hürden, die man nur im Team überwinden kann</span></div><span class="ru">трудности, которые можно преодолеть только в команде</span></div>
+      <div class="note b ex"><div class="g"><button class="say" data-say="nur im Team zu überwindende Hürden" aria-label="Послушать"><svg><use href="#spk"/></svg></button><span lang="de">nur im Team <mark>zu überwindende</mark> Hürden</span></div><div class="ps"><svg class="ic"><use href="#i-repeat"/></svg><span lang="de">Hürden, die man nur im Team überwinden kann</span></div><span class="ru">трудности, которые можно преодолеть только в команде</span></div>
       <div class="note w ex"><div class="g"><button class="say" data-say="häufig durchzuführende Arbeiten" aria-label="Послушать"><svg><use href="#spk"/></svg></button><span lang="de">häufig <mark>durchzuführende</mark> Arbeiten</span></div><div class="ps"><svg class="ic"><use href="#i-repeat"/></svg><span lang="de">Arbeiten, die häufig durchgeführt werden müssen</span></div><span class="ru">работы, которые нужно часто выполнять</span></div>
     </div>
   </div>
@@ -742,11 +638,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2 class="mega">Было “который”. <span class="hl blue">Стало одно слово.</span></h2>
     <p class="lede rv">Два листочка сами переворачиваются. Нажми кнопку, если хочешь сам.</p>
     <div class="types tilt" id="tcards">
-      <article class="note tcard packed"><h4><svg class="ic"><use href="#i-circle-alert"/></svg>müssen → zu</h4>
+      <article class="note tcard packed"><h3><svg class="ic"><use href="#i-circle-alert"/></svg>müssen → zu</h3>
         <div class="tstage"><p class="tl was" lang="de">Die Probleme, <mark>die gemeistert werden müssen</mark>, sind schwierig.</p><p class="tl now" lang="de">Die <mark>zu meisternden</mark> Probleme sind schwierig.</p></div>
         <div class="tbtn-row"><button class="btn sm tbtn" type="button">Распаковать</button><button class="say" data-say="Die zu meisternden Probleme sind schwierig." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
       </article>
-      <article class="note p tcard packed"><h4><svg class="ic"><use href="#i-users"/></svg>sich lassen → zu</h4>
+      <article class="note p tcard packed"><h3><svg class="ic"><use href="#i-users"/></svg>sich lassen → zu</h3>
         <div class="tstage"><p class="tl was" lang="de">Die Hürden, <mark>die sich nur im Team überwinden lassen</mark>, sind hoch.</p><p class="tl now" lang="de">Die <mark>nur im Team zu überwindenden</mark> Hürden sind hoch.</p></div>
         <div class="tbtn-row"><button class="btn sm tbtn" type="button">Распаковать</button><button class="say" data-say="Die nur im Team zu überwindenden Hürden sind hoch." aria-label="Послушать"><svg><use href="#spk"/></svg></button></div>
         <p class="tsmall">Детали (nur im Team) остаются внутри, перед zu. Артикль открывает конструкцию, существительное закрывает.</p>
@@ -759,12 +655,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="compare">
   <div class="wrap">
     <h2 class="mega">Четыре способа <span class="hl pink">обойти пассив.</span></h2>
-    <p class="lede rv">Gerundiv не единственный. У каждого свой участок работы.</p>
+    <p class="lede rv">Gerundiv не единственный. У каждого свой участок работы.</p>
     <div class="cmp tilt">
-      <div class="note cm"><svg class="ic"><use href="#i-wand-sparkles"/></svg><h4 lang="de">sich lassen</h4><p class="eg" lang="de">Die Regeln lassen sich leicht erklären.</p><small>возможность, “можно”</small></div>
-      <div class="note p cm"><svg class="ic"><use href="#i-list-checks"/></svg><h4 lang="de">sein + zu + Infinitiv</h4><p class="eg" lang="de">Das Buch ist zu lesen.</p><small>необходимость, приказ</small></div>
-      <div class="note b cm"><svg class="ic"><use href="#i-tag"/></svg><h4 lang="de">-bar / -lich</h4><p class="eg" lang="de">Die Aufgabe ist lösbar.</p><small>свойство, “решаемая”</small></div>
-      <div class="note w cm"><svg class="ic"><use href="#i-pen-line"/></svg><h4 lang="de">Gerundiv</h4><p class="eg" lang="de">die zu lösende Aufgabe</p><small>формально, перед существительным</small></div>
+      <div class="note cm"><svg class="ic"><use href="#i-wand-sparkles"/></svg><h3 lang="de">sich lassen</h3><p class="eg" lang="de">Die Regeln lassen sich leicht erklären.</p><small>возможность, “можно”</small></div>
+      <div class="note p cm"><svg class="ic"><use href="#i-list-checks"/></svg><h3 lang="de">sein + zu + Infinitiv</h3><p class="eg" lang="de">Das Buch ist zu lesen.</p><small>необходимость, приказ</small></div>
+      <div class="note b cm"><svg class="ic"><use href="#i-tag"/></svg><h3 lang="de">-bar / -lich</h3><p class="eg" lang="de">Die Aufgabe ist lösbar.</p><small>свойство, “решаемая”</small></div>
+      <div class="note w cm"><svg class="ic"><use href="#i-pen-line"/></svg><h3 lang="de">Gerundiv</h3><p class="eg" lang="de">die zu lösende Aufgabe</p><small>формально, перед существительным</small></div>
     </div>
   </div>
 </section>
@@ -775,9 +671,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2 class="mega">Какую замену взять? <span class="hl">Схема подскажет.</span></h2>
     <p class="lede rv">Три вопроса по порядку. Фраза идёт по схеме, пока не найдёт свою форму.</p>
     <div class="flow" id="flowG" data-flow='[{"t":"die Aufgabe, die gelöst werden muss","hit":0,"a":"die zu lösende Aufgabe"},{"t":"Die Aufgabe kann gelöst werden. (свойство)","hit":1,"a":"Die Aufgabe ist lösbar."},{"t":"Die Regeln können leicht erklärt werden.","hit":2,"a":"Die Regeln lassen sich leicht erklären."},{"t":"Das Buch muss gelesen werden.","hit":3,"a":"Das Buch ist zu lesen."}]'>
-      <h5><svg class="ic"><use href="#i-search"/></svg>Фраза на проверке</h5>
+      <p class="fh"><svg class="ic"><use href="#i-search"/></svg>Фраза на проверке</p>
       <div class="fchip"><span class="fq" lang="de">die Aufgabe, die gelöst werden muss</span><span class="fa" lang="de"></span></div>
-      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-pen-line"/></svg>Это определение к существительному?</div><div class="fy"><em>да <svg class="ic"><use href="#i-arrow-right"/></svg></em><span class="res">Gerundiv</span></div></div>
+      <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-pen-line"/></svg>Это определение к существительному?</div><div class="fy"><em>да <svg class="ic"><use href="#i-arrow-right"/></svg></em><span class="res">Gerundiv</span></div></div>
       <div class="fno">нет</div>
       <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-tag"/></svg>Нужно свойство одним прилагательным?</div><div class="fy"><em>да <svg class="ic"><use href="#i-arrow-right"/></svg></em><span class="res lime">-bar / -lich</span></div></div>
       <div class="fno">нет</div>
@@ -792,10 +688,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="where">
   <div class="wrap">
     <h2 class="mega">Где живёт <span class="hl blue">Gerundiv.</span></h2>
-    <p class="lede rv">В письменной речи. Газеты, официальные тексты, инструкции. На кухне его почти не услышишь.</p>
+    <p class="lede rv">В письменной речи. Газеты, официальные тексты, инструкции. На кухне его почти не услышишь.</p>
     <div class="cold tilt">
       <div class="note"><p class="big2"><svg class="ic"><use href="#i-building-2"/></svg>Пиши так</p><p>Инструкции, договоры, письма из ведомств, газеты, эссе на C1.</p><p><b lang="de">Die zu beachtenden Regeln</b><br>правила, которых следует придерживаться</p><p><b lang="de">Die einzuhaltenden Fristen</b><br>сроки, которые нужно соблюдать</p></div>
-      <div class="note p"><p class="big2"><svg class="ic"><use href="#i-message-circle-off"/></svg>Говори проще</p><p>В разговоре Gerundiv звучит так, будто ты зачитываешь протокол собрания. Там скажут проще.</p><p><b lang="de">Das müssen wir noch machen.</b><br>Это нам ещё надо сделать.</p></div>
+      <div class="note p"><p class="big2"><svg class="ic"><use href="#i-message-circle-off"/></svg>Говори проще</p><p>В разговоре Gerundiv звучит так, будто ты зачитываешь протокол собрания. Там скажут проще.</p><p><b lang="de">Das müssen wir noch machen.</b><br>Это нам ещё надо сделать.</p></div>
     </div>
     <a class="vid" href="https://youtu.be/jR2wVzG1ro4" target="_blank" rel="noopener"><span class="play"><svg class="ic"><use href="#i-monitor-play"/></svg></span><span><b>Видео по теме</b><span>Gerundiv als Passiversatz на YouTube. Посмотри после схемы.</span></span></a>
   </div>
@@ -805,7 +701,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="practice">
   <div class="wrap">
     <h2 class="mega">Пять задач на доске. <span class="hl pink">Закрой все.</span></h2>
-    <p class="lede rv">Замени пассив с модальным глаголом на Gerundiv и поставь окончание. Подумай, потом жми “Готово”. Листочек уедет в Done и покажет ответ.</p>
+    <p class="lede rv">Замени пассив с модальным глаголом на Gerundiv и поставь окончание. Подумай, потом жми “Готово”. Листочек уедет в Done и покажет ответ.</p>
     <div class="tb2">
       <div class="col todo" id="ptodo"><div class="colh"><span><i class="dot"></i>To do</span><b id="ctodo">5</b></div></div>
       <div class="col done" id="pdone"><div class="colh"><span><i class="dot"></i>Done</span><b id="cdone">0</b></div><p class="empty">Пока пусто. Бригадир смотрит.</p></div>
@@ -831,7 +727,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="note p ch"><svg class="ic"><use href="#i-scale"/></svg><b>Смысл</b><span>пассив + müssen, sollen, können, dürfen</span></div>
       <div class="note b ch"><svg class="ic"><use href="#i-hammer"/></svg><b>Без приставки</b><span>zu отдельно: <i lang="de">zu beachtend</i></span></div>
       <div class="note ch"><svg class="ic"><use href="#i-scissors"/></svg><b>Отделяемые</b><span>zu внутри: <i lang="de">einzuhaltend, durchzuführend</i></span></div>
-      <div class="note p ch"><svg class="ic"><use href="#i-palette"/></svg><b>Окончания</b><span>как у прилагательного: <i lang="de">die zu lösende Aufgabe</i></span></div>
+      <div class="note p ch"><svg class="ic"><use href="#i-palette"/></svg><b>Окончания</b><span>как у прилагательного: <i lang="de">die zu lösende Aufgabe</i></span></div>
       <div class="note b ch"><svg class="ic"><use href="#i-repeat"/></svg><b>Родня</b><span><i lang="de">ist zu erledigen</i> → <i lang="de">die zu erledigende</i></span></div>
       <div class="note ch"><svg class="ic"><use href="#i-shuffle"/></svg><b>Другие замены</b><span>sich lassen · sein + zu · -bar/-lich</span></div>
       <div class="note p ch"><svg class="ic"><use href="#i-newspaper"/></svg><b>Где</b><span>газеты, инструкции, документы</span></div>
@@ -845,13 +741,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="note b">
       <h2 class="mega s">Доска пустая. <span class="hl">Это просто язык.</span></h2>
-      <p class="lede">Следующий листочек с <span lang="de">zu erledigenden Aufgaben</span> ты прочитаешь сразу. Сделать их всё равно придётся. Вернись к тесту через три дня: повтор держит дольше, чем новая тема.</p>
-      <div class="cta-row"><a class="btn pri big" href="#quiz"><svg class="ic"><use href="#i-rotate-ccw"/></svg>К тесту</a><a class="btn" href="#route"><svg class="ic"><use href="#i-route"/></svg>Маршрут</a></div>
+      <p class="lede">Следующий листочек с <span lang="de">zu erledigenden Aufgaben</span> ты прочитаешь сразу. Сделать их всё равно придётся. Вернись к тесту через три дня: повтор держит дольше, чем новая тема.</p>
+      <div class="cta-row"><a class="btn pri big" href="#quiz"><svg class="ic"><use href="#i-rotate-ccw"/></svg>К тесту</a><a class="btn" href="#route"><svg class="ic"><use href="#i-route"/></svg>Маршрут</a></div>
     </div>
   </div>
 </section>
-
-
 
 
 </main>
@@ -859,13 +753,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>Stellas · немецкий без воды</span><span>Гайд: Gerundiv als Passiversatz · C1 · 2026</span></div></footer>
 
 
-
-
 <script>
 function xInit(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G = window.gsap && window.ScrollTrigger ? window.gsap : null;
-  var AD = !!document.getElementById('platform');
   if(G){ try{ G.registerPlugin(ScrollTrigger); window.SplitText && G.registerPlugin(SplitText); window.MotionPathPlugin && G.registerPlugin(MotionPathPlugin); }catch(e){ G = null; } }
   if(G){ document.documentElement.classList.add('gs'); ScrollTrigger.config({ignoreMobileResize:true}); }
   var MP = G && window.MotionPathPlugin, ST = G && window.SplitText;
@@ -914,15 +805,15 @@ function xInit(){
     $$('.mega').forEach(function(h){
       var targets = h;
       if(ST){ try{ var sp = new SplitText(h, {type:'words', wordsClass:'wd'}); targets = sp.words; }catch(e){} }
-      G.from(targets, {yPercent:70, rotation:-4, duration:.6, ease:'back.out(2)', stagger:.04, scrollTrigger:{trigger:h, start:'top 88%', once:true}});
+      G.from(targets, {yPercent:70, rotation:-4, duration:.6, ease:'expo.out', stagger:.04, scrollTrigger:{trigger:h, start:'top 88%', once:true}});
     });
     G.set('.rv', {y:40});
     ScrollTrigger.batch('.rv', {start:'top 94%', once:true, onEnter:function(b){ G.to(b, {y:0, duration:.7, ease:'power3.out', stagger:.08}); }});
-    $$('.stg').forEach(function(g){ G.from(g.children, {y:24, duration:.5, ease:'back.out(1.8)', stagger:.07, scrollTrigger:{trigger:g, start:'top 88%', once:true}}); });
-    $$('.tilt').forEach(function(g){ G.from(g.children, {y:60, scale:.9, duration:.7, ease:'back.out(1.6)', stagger:.07, scrollTrigger:{trigger:g, start:'top 90%', once:true}}); });
-    $$('.end').forEach(function(e){ G.from(e, {scale:2.4, duration:.5, ease:'back.out(3)', scrollTrigger:{trigger:e, start:'top 92%', once:true}, delay:G.utils.random(.1,.5)}); });
-    ScrollTrigger.batch('.bx', {start:'top 92%', once:true, onEnter:function(b){ G.from(b, {y:50, duration:.7, ease:'back.out(1.6)', stagger:.07}); }});
-    G.from('.minib .note', {y:-60, rotation:-10, duration:.9, ease:'bounce.out', stagger:.15, delay:.3});
+    $$('.stg').forEach(function(g){ G.from(g.children, {y:24, duration:.5, ease:'expo.out', stagger:.07, scrollTrigger:{trigger:g, start:'top 88%', once:true}}); });
+    $$('.tilt').forEach(function(g){ G.from(g.children, {y:60, scale:.9, duration:.7, ease:'expo.out', stagger:.07, scrollTrigger:{trigger:g, start:'top 90%', once:true}}); });
+    $$('.end').forEach(function(e){ G.from(e, {scale:2.4, duration:.5, ease:'expo.out', scrollTrigger:{trigger:e, start:'top 92%', once:true}, delay:G.utils.random(.1,.5)}); });
+    ScrollTrigger.batch('.bx', {start:'top 92%', once:true, onEnter:function(b){ G.from(b, {y:50, duration:.7, ease:'expo.out', stagger:.07}); }});
+    G.from('.minib .note', {y:-60, rotation:-10, duration:.9, ease:'expo.out', stagger:.15, delay:.3});
   } else if('IntersectionObserver' in window && !reduce){
     var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, {rootMargin:'0px 0px 8% 0px', threshold:.12});
     $$('.rv,.stg').forEach(function(el){ io.observe(el); });
@@ -949,7 +840,7 @@ function xInit(){
     });
     var steps = $$('#ladder .step'), me = $('#me');
     if(steps.length && me){
-      G.from(steps, {scaleY:.15, duration:.9, ease:'back.out(1.4)', stagger:.1, scrollTrigger:{trigger:'#ladder', start:'top 85%', once:true}});
+      G.from(steps, {scaleY:.15, duration:.9, ease:'expo.out', stagger:.1, scrollTrigger:{trigger:'#ladder', start:'top 85%', once:true}});
       var htl = G.timeline({repeat:-1, repeatDelay:1.2, paused:true});
       var pos = function(i){ var s = steps[i], p = s.parentNode.getBoundingClientRect(), r = s.getBoundingClientRect(); return {x:r.left - p.left + r.width/2 - 15, y:r.top - p.top - 32}; };
       var buildHop = function(){
@@ -975,11 +866,11 @@ function xInit(){
       'Die <span class="k fin">zu meisternd<span class="end">en</span></span> Probleme sind schwierig.'
     ];
     var C = [
-      '<b>Шаг 1. To do.</b> Находим придаточное с пассивом и модальным глаголом: werden + müssen. Проблемы, которые нужно преодолеть.',
-      '<b>Шаг 2.</b> Выкидываем die, werden и müssen. Пассив и “надо” переедут в zu, отдельные слова больше не нужны.',
-      '<b>Шаг 3. Doing.</b> Ставим zu и делаем Partizip I: meistern + d = meisternd. Приставки нет, значит zu пишется отдельно.',
+      '<b>Шаг 1. To do.</b> Находим придаточное с пассивом и модальным глаголом: werden + müssen. Проблемы, которые нужно преодолеть.',
+      '<b>Шаг 2.</b> Выкидываем die, werden и müssen. Пассив и “надо” переедут в zu, отдельные слова больше не нужны.',
+      '<b>Шаг 3. Doing.</b> Ставим zu и делаем Partizip I: meistern + d = meisternd. Приставки нет, значит zu пишется отдельно.',
       '<b>Шаг 4.</b> Всё едет перед существительным. Артикль впереди, Gerundiv прямо перед Probleme.',
-      '<b>Шаг 5. Done.</b> Окончание прилагательного: мн. ч. после die → -en. Было три лишних слова и две запятые. Стало одно определение.'
+      '<b>Шаг 5. Done.</b> Окончание прилагательного: мн. ч. после die → -en. Было три лишних слова и две запятые. Стало одно определение.'
     ];
     var colOf = [0,0,1,1,2], cur = 0;
     function set(n){
@@ -991,7 +882,7 @@ function xInit(){
       var c = colOf[step-1];
       card.classList.remove('p','b'); if(c===0) card.classList.add('p'); if(c===2) card.classList.add('b');
       if(c !== cur){ cur = c; flipMove(card, cols[c]); }
-      else if(G && !reduce){ G.from($$('.k', line), {y:-14, duration:.45, ease:'back.out(2.5)'}); }
+      else if(G && !reduce){ G.from($$('.k', line), {y:-14, duration:.45, ease:'expo.out'}); }
     }
     function play(){ clearInterval(auto); set(1); auto = setInterval(function(){ if(step >= 5){ clearInterval(auto); return; } set(step+1); }, 2700); }
     $('#znext').onclick = function(){ clearInterval(auto); set(step+1); };
@@ -1017,7 +908,7 @@ function xInit(){
         word = 'zu '+v+'d'; wnote.textContent = 'Приставки нет, zu стоит отдельно перед причастием.';
       }
       chips.innerHTML = html; wres.textContent = word; wsay.dataset.say = NOUN[v];
-      if(G && !reduce) G.from($$('span', chips), {y:-24, scale:.6, duration:.45, ease:'back.out(2.6)', stagger:.07});
+      if(G && !reduce) G.from($$('span', chips), {y:-24, scale:.6, duration:.45, ease:'expo.out', stagger:.07});
     }
     btns.forEach(function(b, i){ b.onclick = function(){ touched = true; clearInterval(t); k = i; show(b); }; });
     show(btns[0]);
@@ -1040,13 +931,13 @@ function xInit(){
     function reset(){ nodes.forEach(function(n){ n.classList.remove('chk','hit','miss'); }); nos.forEach(function(n){ n.classList.remove('on'); }); fa.className = 'fa'; fa.textContent = ''; }
     function run(){
       reset(); var s = scen[si]; fq.textContent = s.t;
-      if(G) G.fromTo(fq, {y:-14, scale:.92}, {y:0, scale:1, duration:.45, ease:'back.out(2.5)'});
+      if(G) G.fromTo(fq, {y:-14, scale:.92}, {y:0, scale:1, duration:.45, ease:'expo.out'});
       for(var i=0;i<=s.hit;i++){
         (function(i){
           timers.push(setTimeout(function(){
             nodes[i].classList.add('chk');
             if(i < s.hit){ timers.push(setTimeout(function(){ nodes[i].classList.add('miss'); nos[i] && nos[i].classList.add('on'); }, 350)); }
-            else { nodes[i].classList.add('hit'); fa.textContent = '→ ' + s.a; fa.classList.add('on'); var r = $('.res', nodes[i]); if(G && r) G.fromTo(r, {scale:.5}, {scale:1.08, duration:.5, ease:'back.out(3)'}); }
+            else { nodes[i].classList.add('hit'); fa.textContent = '→ ' + s.a; fa.classList.add('on'); var r = $('.res', nodes[i]); if(G && r) G.fromTo(r, {scale:.5}, {scale:1.08, duration:.5, ease:'expo.out'}); }
           }, 500 + i*750));
         })(i);
       }
@@ -1086,8 +977,8 @@ function xInit(){
 
   /* quiz */
   var Q = [
-    {q:'Die ___ Fristen sind streng. (einhalten)', o:['zu einhaltenden','einzuhaltenden','eingehaltenen'], c:1, x:'einhalten отделяемый: zu встаёт между ein и halten. Мн. ч. после die → -en. eingehaltenen = уже соблюдены, смысл другой.'},
-    {q:'Das ist ein ___ Thema.', o:['zu diskutierendes','zu diskutierende','diskutiertes'], c:0, x:'ein + средний род в Nominativ → -es. diskutiertes = уже обсудили, а нам надо обсудить.'},
+    {q:'Die ___ Fristen sind streng. (einhalten)', o:['zu einhaltenden','einzuhaltenden','eingehaltenen'], c:1, x:'einhalten отделяемый: zu встаёт между ein и halten. Мн. ч. после die → -en. eingehaltenen = уже соблюдены, смысл другой.'},
+    {q:'Das ist ein ___ Thema.', o:['zu diskutierendes','zu diskutierende','diskutiertes'], c:0, x:'ein + средний род в Nominativ → -es. diskutiertes = уже обсудили, а нам надо обсудить.'},
     {q:'Die zu ___ Maschine steht in Halle 2.', o:['reparierte','reparierende','reparieren'], c:1, x:'После zu идёт Partizip I: reparieren + d = reparierend, плюс -e после die.'},
     {q:'die ___ Unterlagen (= die geprüft werden müssen)', o:['zu prüfenden','geprüften','prüfenden'], c:0, x:'Надо проверить = zu prüfenden. geprüften значит уже проверены. prüfenden значит, что документы сами что-то проверяют.'},
     {q:'Die Aufgabe ist ___. (= kann gelöst werden)', o:['zu lösende','lösbar','gelöst'], c:1, x:'Свойство одним прилагательным после ist: lösbar. Gerundiv zu lösende ставят перед существительным.'},
@@ -1102,7 +993,7 @@ function xInit(){
       '<div class="qo">' + it.o.map(function(o,i){ return '<button type="button" lang="de" data-i="'+i+'">'+o+'</button>'; }).join('') + '</div>' +
       '<div class="qx" id="qx"><svg class="ic"><use href="#i-brain"/></svg><span>Выбери вариант. Шпаргалка внизу, но ты туда не смотришь.</span></div>';
     $$('.qo button', qz).forEach(function(b){ b.onclick = function(){ answer(+b.dataset.i); }; });
-    if(G && !reduce) G.from($$('.qo button', qz), {y:18, rotation:-3, duration:.45, ease:'back.out(2)', stagger:.06});
+    if(G && !reduce) G.from($$('.qo button', qz), {y:18, rotation:-3, duration:.45, ease:'expo.out', stagger:.06});
   }
   function burstConfetti(n){
     if(!G || reduce) return;
@@ -1128,12 +1019,12 @@ function xInit(){
   }
   function done(){
     var s = res.filter(Boolean).length;
-    var msg = s===6 ? 'Шесть из шести. Можешь сам писать листочки для бригадира.' : s>=4 ? 'Почти. Перечитай про отделяемые приставки. Там zu любит прятаться.' : 'Для первого раза нормально. Закрой доску задач ещё раз и вернись.';
-    var link = AD ? '<a class="btn" href="#platform">Ещё 339 тем →</a>' : '<a class="btn" href="#cheat">Шпаргалка →</a>';
+    var msg = s===6 ? 'Шесть из шести. Можешь сам писать листочки для бригадира.' : s>=4 ? 'Почти. Перечитай про отделяемые приставки. Там zu любит прятаться.' : 'Для первого раза нормально. Закрой доску задач ещё раз и вернись.';
+    var link = '<a class="btn" href="#cheat">Шпаргалка →</a>';
     qz.innerHTML = bar() + '<div class="qres"><div class="score">'+s+'/6 <svg class="ic"><use href="#i-trophy"/></svg></div><p class="qq" style="margin-top:6px">'+msg+'</p>' +
       '<div class="cta-row"><button type="button" class="btn pri" id="again"><svg class="ic"><use href="#i-rotate-ccw"/></svg> Ещё раз</button>' + link + '</div></div>';
     $('#again').onclick = function(){ qi = 0; res = []; drawQ(); };
-    if(G && !reduce){ G.from('.qres .score', {scale:.3, rotation:-10, duration:.8, ease:'back.out(2.5)'}); burstConfetti(s*8); }
+    if(G && !reduce){ G.from('.qres .score', {scale:.3, rotation:-10, duration:.8, ease:'expo.out'}); burstConfetti(s*8); }
   }
   drawQ();
 
@@ -1142,20 +1033,12 @@ function xInit(){
   if(grid){
     var lv = [0,1,2,3,3,2,0, 1,3,3,2,3,1,2, 3,3,0,3,3,3,2, 2,3,3,3,1,3,3, 3,3,3,2,3,3,3];
     grid.innerHTML = lv.map(function(v){ return '<i class="' + (v ? 'l'+v : '') + '"></i>'; }).join('');
-    if(G && !reduce) G.from($$('i', grid), {scale:.3, duration:.4, ease:'back.out(2.5)', stagger:{each:.025, from:'start'}, scrollTrigger:{trigger:grid, start:'top 88%', once:true}});
+    if(G && !reduce) G.from($$('i', grid), {scale:.3, duration:.4, ease:'expo.out', stagger:{each:.025, from:'start'}, scrollTrigger:{trigger:grid, start:'top 88%', once:true}});
   }
   /* videos (ad) */
   var pio = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ var v = en.target; if(v.dataset.poster){ v.poster = v.dataset.poster; } pio.unobserve(v); } }); }, {rootMargin:'900px 0px'}) : null;
   $$('video.vid').forEach(function(v){ pio ? pio.observe(v) : (v.poster = v.dataset.poster); });
   $$('video.vid').forEach(function(v){ whenVisible(v, function(){ try{ v.preload='auto'; var p = v.play(); p && p.catch(function(){}); }catch(e){} }, function(){ try{ v.pause(); }catch(e){} }); });
-  /* dock (ad) */
-  var dock = $('#dock'), priceSec = $('.prices');
-  if(dock && priceSec && 'IntersectionObserver' in window){
-    var pastHero = false, atPrice = false;
-    var upd = function(){ var s = pastHero && !atPrice; dock.classList.toggle('show', s); dock.setAttribute('aria-hidden', !s); $('a', dock).tabIndex = s ? 0 : -1; };
-    new IntersectionObserver(function(es){ es.forEach(function(en){ pastHero = !en.isIntersecting && en.boundingClientRect.top < 0; upd(); }); }).observe($('.hero'));
-    new IntersectionObserver(function(es){ es.forEach(function(en){ atPrice = en.isIntersecting; upd(); }); }).observe(priceSec);
-  }
   if(G){ window.addEventListener('load', function(){ ScrollTrigger.refresh(); }); if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); }); }
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', xInit); else xInit();
